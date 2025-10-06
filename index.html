@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivakant Balawad | Portfolio</title>
+  <style>
+    /* New variable-driven styles with alternate theme support */
+    :root{
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --text: #222;
+      --muted: #666;
+      --accent: #2575fc;
+      --accent-2: #6a11cb;
+      --card-shadow: 0 8px 20px rgba(30,30,30,0.08);
+      --glass: rgba(255,255,255,0.6);
+    }
+    body.alt-theme{
+      --bg: linear-gradient(180deg,#071028 0%, #071a2a 100%);
+      --surface: rgba(255,255,255,0.04);
+      --text: #e6f0ff;
+      --muted: #9fb0c8;
+      --accent: #7c3aed;
+      --accent-2: #2575fc;
+      --card-shadow: 0 10px 30px rgba(3,6,23,0.6);
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 14px 20px;
+    }
+    body.alt-theme header{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1{ font-size: 1.125rem; letter-spacing: 0.6px; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    nav a{
+      text-decoration: none;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      opacity: .9;
+    }
+    nav a:hover{
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .theme-toggle{
+      background: transparent;
+      border: 1px solid rgba(0,0,0,0.06);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    body.alt-theme .theme-toggle{
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    section{ padding: 48px 20px; max-width:1100px; margin: auto; }
+    .hero{
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 36px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+      box-shadow: var(--card-shadow);
+    }
+    body.alt-theme .hero{
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+    .hero img{
+      width: 140px; height: 140px; border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.9);
+      object-fit: cover;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    .hero h2{ margin-bottom: 6px; font-size: 1.35rem; color: var(--text); }
+    .hero p{ color: var(--muted); }
+
+    .skills-list, .projects, .internships{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 18px;
+    }
+    .card{
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg,var(--surface), rgba(255,255,255,0.02));
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    body.alt-theme .card{ border: 1px solid rgba(255,255,255,0.04); }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.14); }
+
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:10px;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 8px 20px rgba(37,117,252,0.18);
+    }
+    footer{
+      margin-top: 36px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Project action button inside cards */
+    .project-card .actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .project-card .learn-more {
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .project-card .learn-more:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+    }
+
+    /* Modal (overlay) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7,10,20,0.45);
+      z-index: 2000;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-inner{
+      width: 100%;
+      max-width: 760px;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 30px 80px rgba(3,6,23,0.4);
+      transform: translateY(8px);
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    body.alt-theme .modal-inner{ background: rgba(255,255,255,0.02); }
+    .modal-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .modal-title { font-size:1.125rem; font-weight:700; }
+    .modal-body { color: var(--muted); line-height:1.5; margin-bottom: 12px; }
+    .modal-close{
+      background: transparent;
+      border: 1px solid rgba(0,0,0,0.06);
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight:700;
+    }
+    body.alt-theme .modal-close{ border: 1px solid rgba(255,255,255,0.06); color: var(--text); }
+
+    @media (max-width:480px){
+      .modal-inner{ padding:14px; border-radius:10px; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width:720px){
+      .hero{ grid-template-columns: 1fr; text-align:center; padding:22px; }
+      header { padding: 10px; }
+      nav ul{ display: none; } /* keep simple for small screens */
+      .header-inner { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- replaced header layout to add style toggle; other header structure unchanged -->
+    <div class="header-inner">
+      <h1>Shivakant Balawad</h1>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#internships">Internships</a></li>
+          <li><a href="#contact">Contact</a></li>
+           
+  
+  </ul>
+        </ul>
+      </nav>
+      <!-- added resume download and kept theme toggle -->
+      <a href="Shivakant.pdf" class="btn" id="downloadResume" target="_blank" rel="noopener">Download Resume</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle style">Alternate Style</button>
+      <img src="shiva.jpg" alt="Shivakant Balawad"  height="50%" width="50"  padding="1100px" style="border-radius: 50%;">
+    </div>
+  </header>
+
+   
+  
+  <!-- Hero with Image -->
+  <section class="hero">
+    <img src="https://miro.medium.com/v2/resize:fit:1200/1*i819yTHLuRpHBxYju6JMvA.png" alt="Shivakant Balawad">
+    <h2>Software developer|Java Full Stack Developer</h2>
+    <p>Passionate about building scalable web applications with Java, React.js, and modern web technologies.</p>
+    <a href="#contact" class="btn">Get in Touch</a>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">
+      I am a Computer Science and Engineering student at Biluru Guru Basava MahaSwamiji Institute of Technology (CGPA: 7.0). 
+      Currently training as a Java Full Stack Developer at QSpiders. 
+      I enjoy solving problems and building efficient web applications.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div class="card">Java</div>
+      <div class="card">HTML, CSS, JavaScript</div>
+      <div class="card">React.js</div>
+      <div class="card">SQL</div>
+      <div class="card">Git & GitHub</div>
+      <div class="card">CI/CD with Jenkins & GitHub Actions</div>
+    </div>
+  </section>
+
+  <section id="projects">
+
+    <h2>Projects</h2>
+    <div class="projects">
+      <!-- Reworked project cards: add tech/responsibilities/repo/demo as data attributes -->
+      <div class="card project-card"
+           data-title="College Inquiry & Admission System"
+           data-details="Built a responsive admission portal with server-side validation, role-based admin panel, and CSV export."
+           data-tech="Django, Python, PostgreSQL, AJAX"
+           data-resp="Designed DB schemas|Implemented AJAX-powered search and pagination|Created admin dashboards and CSV export|Wrote unit tests for critical forms"
+           data-repo="https://github.com/yourusername/college-inquiry"
+           data-demo="">
+        <h3>College Inquiry & Admission System</h3>
+        <p>Django-based system with AJAX integration to streamline student admissions and data management.</p>
+        <div class="actions">
+          <button class="learn-more btn" type="button">Learn More</button>
+        </div>
+      </div>
+
+      <div class="card project-card"
+           data-title="Employee Management System"
+           data-details="Full CRUD app with authentication, export features, and real-time updates using Firebase."
+           data-tech="React.js, Firebase, ExcelJS, jsPDF"
+           data-resp="Implemented React CRUD flows|Integrated Firebase Auth & Firestore|Added Excel & PDF export|Deployed with CI"
+           data-repo="https://github.com/yourusername/employee-management"
+           data-demo="">
+        <h3>Employee Management System</h3>
+        <p>React.js + Firebase CRUD app with Excel & PDF export features.</p>
+        <div class="actions">
+          <button class="learn-more btn" type="button">Learn More</button>
+        </div>
+      </div>
+
+      <div class="card project-card"
+           data-title="CI/CD Pipeline Automation"
+           data-details="Automated build, test, and deploy pipelines with rollback and notifications."
+           data-tech="Jenkins, GitHub Actions, Docker"
+           data-resp="Authored pipeline scripts|Added unit test and lint steps|Created containerized deploy jobs|Configured rollback and alerts"
+           data-repo="https://github.com/yourusername/ci-cd-pipeline"
+           data-demo="">
+        <h3>CI/CD Pipeline Automation</h3>
+        <p>Implemented automated build, test, and deployment using Jenkins and GitHub Actions.</p>
+        <div class="actions">
+          <button class="learn-more btn" type="button">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interview Prep: quick resources and topics -->
+  <section id="interview-prep">
+    <h2>Interview Preparation</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Practice Platforms</h3>
+        <p>Daily practice improves problem-solving and system design skills.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+          <a class="btn" href="https://leetcode.com" target="_blank" rel="noopener">LeetCode</a>
+          <a class="btn" href="https://www.geeksforgeeks.org" target="_blank" rel="noopener">GeeksforGeeks</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Core Topics</h3>
+        <p>Focus: Data Structures, Algorithms, DB design, REST APIs, System Design basics.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+          <a class="btn" href="#skills">View Skills</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Mock Interview</h3>
+        <p>Schedule mock interviews, practice behavioral Qs and whiteboard explanations.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+          <a class="btn" href="mailto:shivakantbalawad2@gmail.com">Request Mock Interview</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="internships">
+    <h2>Internships & Training</h2>
+    <div class="internships">
+      <div class="card">
+        <h3>Java Full Stack Training – QSpiders</h3>
+        <p>Hands-on projects with Java, React, Spring Boot, and RESTful APIs.</p>
+      </div>
+      <div class="card">
+        <h3>Intern – Rooman Technologies</h3>
+        <p>Developed web apps with HTML, CSS, JavaScript, and AI integrations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>📞 7893131917</p>
+    <p>📧 <a href="mailto:shivakantbalawad2@gmail.com">shivakantbalawad2@gmail.com</a></p>
+    <p>📍 Athani, Karnataka, India</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Shivakant Balawad | Portfolio</p>
+  </footer>
+
+  <!-- Modal for project details (updated to show tech & responsibilities) -->
+  <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-inner" role="document">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Project Title</div>
+        <button class="modal-close" id="modalClose" aria-label="Close project details">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div style="text-align:right; display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <a id="modalRepo" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">View Repo</a>
+        <a id="modalDemo" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">Live Demo</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth Scroll + Theme Toggle (persisted) + Project modal handling (richer content)
+    (function(){
+      // smooth scroll for in-page anchors
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if(target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // theme toggle with persistence
+      const btn = document.getElementById('themeToggle');
+      const prefersAlt = localStorage.getItem('altTheme') === 'true';
+      if(prefersAlt) document.body.classList.add('alt-theme');
+      const updateButtonLabel = () => {
+        btn.textContent = document.body.classList.contains('alt-theme') ? 'Default Style' : 'Alternate Style';
+      };
+      updateButtonLabel();
+
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('alt-theme');
+        localStorage.setItem('altTheme', document.body.classList.contains('alt-theme'));
+        updateButtonLabel();
+      });
+
+      // Project modal logic (build structured content)
+      const modal = document.getElementById('projectModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalRepo = document.getElementById('modalRepo');
+      const modalDemo = document.getElementById('modalDemo');
+      const modalClose = document.getElementById('modalClose');
+
+      function buildResponsibilitiesHtml(respString){
+        if(!respString) return '';
+        const items = respString.split('|').map(s => s.trim()).filter(Boolean);
+        if(!items.length) return '';
+        return '<ul>' + items.map(i => `<li>${i}</li>`).join('') + '</ul>';
+      }
+
+      function openModal(title, details, tech, resp, repo, demo){
+        modalTitle.textContent = title || 'Project';
+        // structured HTML: description, tech stack, responsibilities
+        modalBody.innerHTML = `
+          <p>${details || ''}</p>
+          ${tech ? `<p><strong>Tech stack:</strong> ${tech}</p>` : ''}
+          ${resp ? `<p><strong>Responsibilities & highlights:</strong>${buildResponsibilitiesHtml(resp)}</p>` : ''}
+        `;
+        if(repo){
+          modalRepo.href = repo;
+          modalRepo.style.display = 'inline-block';
+        } else {
+          modalRepo.style.display = 'none';
+        }
+        if(demo){
+          modalDemo.href = demo;
+          modalDemo.style.display = 'inline-block';
+        } else {
+          modalDemo.style.display = 'none';
+        }
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+        modalClose.focus();
+      }
+
+      function closeModal(){
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+      }
+
+      // attach listeners to learn-more buttons
+      document.querySelectorAll('.project-card .learn-more').forEach(btn => {
+        btn.addEventListener('click', function(){
+          const card = this.closest('.project-card');
+          const title = card.getAttribute('data-title');
+          const details = card.getAttribute('data-details');
+          const tech = card.getAttribute('data-tech');
+          const resp = card.getAttribute('data-resp');
+          const repo = card.getAttribute('data-repo') || null;
+          const demo = card.getAttribute('data-demo') || null;
+          openModal(title, details, tech, resp, repo, demo);
+        });
+      });
+
+      // close handlers
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function(e){
+        if(e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+    
